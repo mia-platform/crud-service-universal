@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  crud-service-rust:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - HTTP_PORT=3000
+      - MONGODB_URL=mongodb://mongodb:27017/crud-service
+      - LOG_LEVEL=info
+      - TRUSTED_PROXIES=
+      - ENCRYPTION_ENABLED=false
+      - SCHEMA_CUSTOM_KEYWORDS_FILE_PATH=
+      - JSON_SCHEMA_GENERATOR_ENABLED=false
+      - VIEWS_ENABLED=true
+      - CRUD_ENDPOINT_BASE_PATH=/
+      - CRUD_LIMIT_CONSTRAINT_ENABLED=true
+      - CRUD_MAX_LIMIT=200
+      - OPEN_API_SPECIFICATION_ENABLED=true
+      - ENABLE_STRICT_OUTPUT_VALIDATION=false
+      - ADDITIONAL_HEADERS_TO_PROXY=
+    depends_on:
+      - mongodb
+    volumes:
+      - ./collections:/app/collections:ro
+      - ./views:/app/views:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/-/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  mongodb:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=crud-service
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    restart: unless-stopped
+    command: mongod --replSet rs0 --bind_ip_all
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Initialize MongoDB replica set (required for transactions)
+  mongo-setup:
+    image: mongo:6.0
+    depends_on:
+      - mongodb
+    volumes:
+      - ./scripts:/scripts
+    entrypoint: [
+      "bash", "-c",
+      "sleep 10 && mongo --host mongodb:27017 --eval 'rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"mongodb:27017\"}]})' && sleep 5"
+    ]
+    restart: "no"
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  default:
+    name: crud-service-network

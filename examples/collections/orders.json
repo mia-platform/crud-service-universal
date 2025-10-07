@@ -1,0 +1,154 @@
+{
+  "name": "orders",
+  "endpointBasePath": "/orders",
+  "defaultState": "DRAFT",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string",
+        "pattern": "^[a-fA-F0-9]{24}$",
+        "__mia_configuration": {
+          "type": "ObjectId"
+        }
+      },
+      "orderNumber": {
+        "type": "string",
+        "description": "Unique order number"
+      },
+      "customerId": {
+        "type": "string",
+        "pattern": "^[a-fA-F0-9]{24}$",
+        "__mia_configuration": {
+          "type": "ObjectId"
+        },
+        "description": "Reference to the customer"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "productId": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{24}$",
+              "__mia_configuration": {
+                "type": "ObjectId"
+              }
+            },
+            "name": {
+              "type": "string"
+            },
+            "quantity": {
+              "type": "number",
+              "minimum": 1
+            },
+            "price": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": ["productId", "name", "quantity", "price"],
+          "additionalProperties": false
+        }
+      },
+      "totalAmount": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Total order amount"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["pending", "processing", "shipped", "delivered", "cancelled"],
+        "description": "Order status"
+      },
+      "shippingAddress": {
+        "type": "object",
+        "properties": {
+          "street": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "zipCode": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "required": ["street", "city", "zipCode", "country"],
+        "additionalProperties": false
+      },
+      "orderDate": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Date when the order was placed"
+      },
+      "creatorId": {
+        "type": "string"
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "updaterId": {
+        "type": "string"
+      },
+      "updatedAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "__STATE__": {
+        "type": "string",
+        "enum": ["PUBLIC", "DRAFT", "TRASH", "DELETED"]
+      }
+    },
+    "required": ["orderNumber", "customerId", "items", "totalAmount", "status"],
+    "additionalProperties": false
+  },
+  "indexes": [
+    {
+      "name": "order_number_unique",
+      "type": "normal",
+      "unique": true,
+      "fields": [
+        {
+          "name": "orderNumber",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "customer_orders",
+      "type": "normal",
+      "unique": false,
+      "fields": [
+        {
+          "name": "customerId",
+          "order": 1
+        },
+        {
+          "name": "orderDate",
+          "order": -1
+        }
+      ]
+    },
+    {
+      "name": "status_index",
+      "type": "normal",
+      "unique": false,
+      "fields": [
+        {
+          "name": "status",
+          "order": 1
+        }
+      ]
+    }
+  ],
+  "tags": ["orders", "commerce"]
+}

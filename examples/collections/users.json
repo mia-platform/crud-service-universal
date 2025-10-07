@@ -1,0 +1,153 @@
+{
+  "name": "users",
+  "endpointBasePath": "/users",
+  "defaultState": "DRAFT",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "_id": {
+        "type": "string",
+        "pattern": "^[a-fA-F0-9]{24}$",
+        "__mia_configuration": {
+          "type": "ObjectId"
+        },
+        "description": "Hexadecimal identifier of the document in the collection"
+      },
+      "name": {
+        "type": "string",
+        "description": "User's full name",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "description": "User's email address"
+      },
+      "age": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 150,
+        "description": "User's age in years"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["active", "inactive", "suspended"],
+        "description": "User account status"
+      },
+      "profile": {
+        "type": "object",
+        "properties": {
+          "bio": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "avatar": {
+            "type": "string",
+            "format": "uri"
+          },
+          "preferences": {
+            "type": "object",
+            "properties": {
+              "newsletter": {
+                "type": "boolean"
+              },
+              "notifications": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "User tags for categorization"
+      },
+      "creatorId": {
+        "type": "string",
+        "description": "User id that has created this object"
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Date of the request that has performed the object creation"
+      },
+      "updaterId": {
+        "type": "string",
+        "description": "User id that has requested the last change successfully"
+      },
+      "updatedAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Date of the request that has performed the last change"
+      },
+      "__STATE__": {
+        "type": "string",
+        "enum": ["PUBLIC", "DRAFT", "TRASH", "DELETED"],
+        "description": "The state of the document"
+      }
+    },
+    "required": ["name", "email"],
+    "additionalProperties": false
+  },
+  "indexes": [
+    {
+      "name": "email_unique",
+      "type": "normal",
+      "unique": true,
+      "fields": [
+        {
+          "name": "email",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "status_index",
+      "type": "normal",
+      "unique": false,
+      "fields": [
+        {
+          "name": "status",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "created_at_index",
+      "type": "normal",
+      "unique": false,
+      "fields": [
+        {
+          "name": "createdAt",
+          "order": -1
+        }
+      ]
+    },
+    {
+      "name": "name_text_index",
+      "type": "text",
+      "unique": false,
+      "fields": [
+        {
+          "name": "name",
+          "order": 1
+        },
+        {
+          "name": "profile.bio",
+          "order": 1
+        }
+      ],
+      "weights": {
+        "name": 10,
+        "profile.bio": 5
+      }
+    }
+  ],
+  "tags": ["users", "authentication"]
+}

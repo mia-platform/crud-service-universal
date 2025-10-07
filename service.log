@@ -1,0 +1,873 @@
+warning: unused imports: `Json`, `extract::Extension`, and `http::StatusCode`
+ --> src/main.rs:4:5
+  |
+4 |     extract::Extension,
+  |     ^^^^^^^^^^^^^^^^^^
+5 |     http::StatusCode,
+  |     ^^^^^^^^^^^^^^^^
+6 |     routing::{get, post},
+7 |     Json, Router,
+  |     ^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `warn`
+  --> src/main.rs:15:21
+   |
+15 | use tracing::{info, warn};
+   |                     ^^^^
+
+warning: unused import: `CreateIndexOptions`
+ --> src/db.rs:3:30
+  |
+3 |     options::{ClientOptions, CreateIndexOptions, IndexOpti...
+  |                              ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `serde::Deserialize`
+ --> src/handlers/collections.rs:6:5
+  |
+6 | use serde::Deserialize;
+  |     ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `utoipa::OpenApi`
+ --> src/handlers/collections.rs:8:5
+  |
+8 | use utoipa::OpenApi;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unused import: `mongodb::bson::oid::ObjectId`
+  --> src/handlers/collections.rs:55:9
+   |
+55 |     use mongodb::bson::oid::ObjectId;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `http::StatusCode`
+ --> src/handlers/health.rs:3:5
+  |
+3 |     http::StatusCode,
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: `utoipa::OpenApi`
+ --> src/handlers/health.rs:6:5
+  |
+6 | use utoipa::OpenApi;
+  |     ^^^^^^^^^^^^^^^
+
+warning: unused import: `response::Json`
+ --> src/handlers/joins.rs:3:5
+  |
+3 |     response::Json,
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `middleware::Next`
+ --> src/middleware/auth.rs:4:5
+  |
+4 |     middleware::Next,
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Deserialize` and `Serialize`
+ --> src/middleware/acl.rs:7:13
+  |
+7 | use serde::{Deserialize, Serialize};
+  |             ^^^^^^^^^^^  ^^^^^^^^^
+
+warning: unused import: `crate::middleware::auth::UserContext`
+  --> src/middleware/acl.rs:16:5
+   |
+16 | use crate::middleware::auth::UserContext;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `collection_def`
+  --> src/handlers/collections.rs:58:9
+   |
+58 |     let collection_def = state
+   |         ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_def`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `document_id`
+   --> src/handlers/collections.rs:100:28
+    |
+100 | ...collection_name, document_id)): Path<(String, String)>,
+    |                     ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_document_id`
+
+warning: unused variable: `collection_def`
+   --> src/handlers/collections.rs:103:9
+    |
+103 |     let collection_def = state
+    |         ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_def`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:127:11
+    |
+127 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:128:11
+    |
+128 |     Path((collection_name, document_id)): Path<(String, ...
+    |           ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `document_id`
+   --> src/handlers/collections.rs:128:28
+    |
+128 | ...collection_name, document_id)): Path<(String, String)>,
+    |                     ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_document_id`
+
+warning: unused variable: `payload`
+   --> src/handlers/collections.rs:129:10
+    |
+129 |     Json(payload): Json<HashMap<String, serde_json::Valu...
+    |          ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_payload`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:150:11
+    |
+150 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:151:11
+    |
+151 |     Path((collection_name, document_id)): Path<(String, ...
+    |           ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `document_id`
+   --> src/handlers/collections.rs:151:28
+    |
+151 | ...collection_name, document_id)): Path<(String, String)>,
+    |                     ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_document_id`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:256:11
+    |
+256 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:257:10
+    |
+257 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `query`
+   --> src/handlers/collections.rs:258:11
+    |
+258 |     Query(query): Query<QueryParams>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_query`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:278:11
+    |
+278 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:279:10
+    |
+279 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:300:11
+    |
+300 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:301:10
+    |
+301 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:322:11
+    |
+322 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:323:10
+    |
+323 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:343:11
+    |
+343 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:344:10
+    |
+344 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:364:11
+    |
+364 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:365:11
+    |
+365 |     Path((collection_name, document_id)): Path<(String, ...
+    |           ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `document_id`
+   --> src/handlers/collections.rs:365:28
+    |
+365 | ...collection_name, document_id)): Path<(String, String)>,
+    |                     ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_document_id`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:384:11
+    |
+384 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:385:10
+    |
+385 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:404:11
+    |
+404 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:405:10
+    |
+405 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:413:11
+    |
+413 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:414:10
+    |
+414 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `state`
+   --> src/handlers/collections.rs:424:11
+    |
+424 |     State(state): State<AppState>,
+    |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `collection_name`
+   --> src/handlers/collections.rs:425:10
+    |
+425 |     Path(collection_name): Path<String>,
+    |          ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_collection_name`
+
+warning: unused variable: `payload`
+   --> src/handlers/collections.rs:426:10
+    |
+426 |     Json(payload): Json<HashMap<String, serde_json::Valu...
+    |          ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_payload`
+
+warning: unused variable: `state`
+  --> src/handlers/joins.rs:13:11
+   |
+13 |     State(state): State<AppState>,
+   |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `state`
+  --> src/handlers/views.rs:18:11
+   |
+18 |     State(state): State<AppState>,
+   |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `view_name`
+  --> src/handlers/views.rs:19:10
+   |
+19 |     Path(view_name): Path<String>,
+   |          ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_view_name`
+
+warning: unused variable: `query`
+  --> src/handlers/views.rs:20:11
+   |
+20 |     Query(query): Query<QueryParams>,
+   |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_query`
+
+warning: unused variable: `state`
+  --> src/handlers/views.rs:28:11
+   |
+28 |     State(state): State<AppState>,
+   |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `view_name`
+  --> src/handlers/views.rs:29:10
+   |
+29 |     Path(view_name): Path<String>,
+   |          ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_view_name`
+
+warning: unused variable: `query`
+  --> src/handlers/views.rs:30:11
+   |
+30 |     Query(query): Query<QueryParams>,
+   |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_query`
+
+warning: unused variable: `state`
+  --> src/handlers/views.rs:38:11
+   |
+38 |     State(state): State<AppState>,
+   |           ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+
+warning: unused variable: `view_name`
+  --> src/handlers/views.rs:39:10
+   |
+39 |     Path(view_name): Path<String>,
+   |          ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_view_name`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:115:34
+    |
+115 |             AppError::Validation(msg) => {
+    |                                  ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:118:38
+    |
+118 |             AppError::Authentication(msg) => {
+    |                                      ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:121:37
+    |
+121 |             AppError::Authorization(msg) => {
+    |                                     ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:124:32
+    |
+124 |             AppError::NotFound(msg) => {
+    |                                ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:127:32
+    |
+127 |             AppError::Conflict(msg) => {
+    |                                ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:130:34
+    |
+130 |             AppError::BadRequest(msg) => {
+    |                                  ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:133:36
+    |
+133 |             AppError::DuplicateKey(msg) => {
+    |                                    ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `msg`
+   --> src/errors.rs:144:34
+    |
+144 |             AppError::JsonSchema(msg) => {
+    |                                  ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: methods `client` and `database` are never used
+   --> src/db.rs:130:12
+    |
+20  | impl Database {
+    | ------------- methods in this implementation
+...
+130 |     pub fn client(&self) -> &Client {
+    |            ^^^^^^
+...
+134 |     pub fn database(&self) -> &MongoDatabase {
+    |            ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: multiple variants are never constructed
+  --> src/errors.rs:29:5
+   |
+12 | pub enum AppError {
+   |          -------- variants in this enum
+...
+29 |     Authentication(String),
+   |     ^^^^^^^^^^^^^^
+...
+32 |     Authorization(String),
+   |     ^^^^^^^^^^^^^
+...
+38 |     Conflict(String),
+   |     ^^^^^^^^
+...
+59 |     Excel(String),
+   |     ^^^^^
+...
+68 |     Timeout,
+   |     ^^^^^^^
+...
+71 |     RateLimit,
+   |     ^^^^^^^^^
+...
+74 |     InvalidStateTransition { from: String, to: String },
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+...
+80 |     Index(String),
+   |     ^^^^^
+...
+83 |     UnsupportedFormat(String),
+   |     ^^^^^^^^^^^^^^^^^
+...
+86 |     FileTooLarge { size: usize, max: usize },
+   |     ^^^^^^^^^^^^
+   |
+   = note: `AppError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: multiple associated functions are never used
+   --> src/errors.rs:218:12
+    |
+217 | impl AppError {
+    | ------------- associated functions in this implementation
+218 |     pub fn validation<T: Into<String>>(message: T) -> Se...
+    |            ^^^^^^^^^^
+...
+234 |     pub fn unauthorized<T: Into<String>>(message: T) -> ...
+    |            ^^^^^^^^^^^^
+...
+238 |     pub fn forbidden<T: Into<String>>(message: T) -> Self {
+    |            ^^^^^^^^^
+...
+242 |     pub fn conflict<T: Into<String>>(message: T) -> Self {
+    |            ^^^^^^^^
+...
+246 |     pub fn duplicate_key<T: Into<String>>(message: T) ->...
+    |            ^^^^^^^^^^^^^
+...
+250 |     pub fn invalid_state_transition<T: Into<String>>(fro...
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+257 |     pub fn unsupported_format<T: Into<String>>(format: T...
+    |            ^^^^^^^^^^^^^^^^^^
+...
+261 |     pub fn file_too_large(size: usize, max: usize) -> Se...
+    |            ^^^^^^^^^^^^^^
+
+warning: fields `user_id`, `roles`, and `permissions` are never read
+   --> src/middleware/auth.rs:139:9
+    |
+138 | pub struct UserContext {
+    |            ----------- fields in this struct
+139 |     pub user_id: String,
+    |         ^^^^^^^
+140 |     pub roles: Vec<String>,
+    |         ^^^^^
+141 |     pub permissions: Vec<String>,
+    |         ^^^^^^^^^^^
+    |
+    = note: `UserContext` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated items `anonymous`, `has_role`, `has_permission`, and `is_anonymous` are never used
+   --> src/middleware/auth.rs:146:12
+    |
+144 | impl UserContext {
+    | ---------------- associated items in this implementation
+145 |     /// Create an anonymous user context
+146 |     pub fn anonymous() -> Self {
+    |            ^^^^^^^^^
+...
+155 |     pub fn has_role(&self, role: &str) -> bool {
+    |            ^^^^^^^^
+...
+160 |     pub fn has_permission(&self, permission: &str) -> bo...
+    |            ^^^^^^^^^^^^^^
+...
+165 |     pub fn is_anonymous(&self) -> bool {
+    |            ^^^^^^^^^^^^
+
+warning: function `get_user_context` is never used
+   --> src/middleware/auth.rs:171:8
+    |
+171 | pub fn get_user_context(request: &Request) -> UserContext {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: fields `row_filter`, `read_columns`, and `write_columns` are never read
+   --> src/middleware/acl.rs:148:9
+    |
+146 | pub struct AclContext {
+    |            ---------- fields in this struct
+147 |     /// Row-level filter to apply to queries
+148 |     pub row_filter: Option<BsonDocument>,
+    |         ^^^^^^^^^^
+...
+151 |     pub read_columns: Option<Vec<String>>,
+    |         ^^^^^^^^^^^^
+...
+154 |     pub write_columns: Option<Vec<String>>,
+    |         ^^^^^^^^^^^^^
+    |
+    = note: `AclContext` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: multiple associated items are never used
+   --> src/middleware/acl.rs:159:12
+    |
+157 | impl AclContext {
+    | --------------- associated items in this implementation
+158 |     /// Create an empty ACL context (no restrictions)
+159 |     pub fn empty() -> Self {
+    |            ^^^^^
+...
+168 |     pub fn apply_row_filter(&self, mut filter: BsonDocum...
+    |            ^^^^^^^^^^^^^^^^
+...
+186 |     pub fn create_read_projection(&self) -> Option<BsonD...
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+...
+208 |     pub fn filter_read_fields(&self, mut document: HashM...
+    |            ^^^^^^^^^^^^^^^^^^
+...
+223 |     pub fn validate_write_fields(&self, fields: &HashMap...
+    |            ^^^^^^^^^^^^^^^^^^^^^
+...
+242 |     pub fn can_read_field(&self, field_name: &str) -> bo...
+    |            ^^^^^^^^^^^^^^
+...
+256 |     pub fn can_write_field(&self, field_name: &str) -> b...
+    |            ^^^^^^^^^^^^^^^
+
+warning: function `get_acl_context` is never used
+   --> src/middleware/acl.rs:271:8
+    |
+271 | pub fn get_acl_context(request: &Request) -> AclContext {
+    |        ^^^^^^^^^^^^^^^
+
+warning: field `0` is never read
+   --> src/middleware/request_id.rs:108:22
+    |
+108 | pub struct RequestId(pub String);
+    |            --------- ^^^^^^^^^^
+    |            |
+    |            field in this struct
+    |
+    = help: consider removing this field
+    = note: `RequestId` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `get` is never used
+   --> src/middleware/request_id.rs:111:12
+    |
+110 | impl RequestId {
+    | -------------- method in this implementation
+111 |     pub fn get(&self) -> &str {
+    |            ^^^
+
+warning: function `get_request_id` is never used
+   --> src/middleware/request_id.rs:117:8
+    |
+117 | pub fn get_request_id(request: &Request) -> Option<Strin...
+    |        ^^^^^^^^^^^^^^
+
+warning: function `extract_request_id_from_headers` is never used
+   --> src/middleware/request_id.rs:125:8
+    |
+125 | pub fn extract_request_id_from_headers(request: &Request...
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `with_message` is never used
+  --> src/models/api.rs:19:12
+   |
+11 | impl<T> ApiResponse<T> {
+   | ---------------------- associated function in this implementation
+...
+19 |     pub fn with_message(data: T, message: String) -> Self {
+   |            ^^^^^^^^^^^^
+
+warning: associated function `with_pagination` is never used
+  --> src/models/api.rs:48:12
+   |
+37 | impl<T> ListResponse<T> {
+   | ----------------------- associated function in this implementation
+...
+48 |     pub fn with_pagination(
+   |            ^^^^^^^^^^^^^^^
+
+warning: associated functions `new` and `with_errors` are never used
+   --> src/models/api.rs:145:12
+    |
+144 | impl StateChangeResponse {
+    | ------------------------ associated functions in this implementation
+145 |     pub fn new(modified: u64) -> Self {
+    |            ^^^
+...
+152 |     pub fn with_errors(modified: u64, errors: Vec<StateC...
+    |            ^^^^^^^^^^^
+
+warning: associated functions `valid` and `invalid` are never used
+   --> src/models/api.rs:264:12
+    |
+263 | impl ValidationResponse {
+    | ----------------------- associated functions in this implementation
+264 |     pub fn valid() -> Self {
+    |            ^^^^^
+...
+271 |     pub fn invalid(errors: Vec<ValidationError>) -> Self {
+    |            ^^^^^^^
+
+warning: methods `endpoint_path`, `uses_json_schema`, `get_field_names`, and `get_required_fields` are never used
+   --> src/models/collection.rs:195:12
+    |
+193 | impl CollectionDefinition {
+    | ------------------------- methods in this implementation
+194 |     /// Get the endpoint path for this collection
+195 |     pub fn endpoint_path(&self) -> &str {
+    |            ^^^^^^^^^^^^^
+...
+200 |     pub fn uses_json_schema(&self) -> bool {
+    |            ^^^^^^^^^^^^^^^^
+...
+205 |     pub fn get_field_names(&self) -> Vec<String> {
+    |            ^^^^^^^^^^^^^^^
+...
+216 |     pub fn get_required_fields(&self) -> Vec<String> {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `can_transition_to` and `get_default_filter` are never used
+  --> src/models/document.rs:23:12
+   |
+21 | impl DocumentState {
+   | ------------------ associated items in this implementation
+22 |     /// Check if a state transition is valid
+23 |     pub fn can_transition_to(&self, new_state: &DocumentS...
+   |            ^^^^^^^^^^^^^^^^^
+...
+54 |     pub fn get_default_filter() -> BsonDocument {
+   |            ^^^^^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> src/models/document.rs:144:12
+    |
+127 | impl Document {
+    | ------------- methods in this implementation
+...
+144 |     pub fn update(&mut self, updater_id: String, fields:...
+    |            ^^^^^^
+...
+155 |     pub fn change_state(&mut self, new_state: DocumentSt...
+    |            ^^^^^^^^^^^^
+...
+241 |     pub fn get_field(&self, name: &str) -> Option<&serde...
+    |            ^^^^^^^^^
+...
+246 |     pub fn set_field(&mut self, name: String, value: ser...
+    |            ^^^^^^^^^
+...
+251 |     pub fn remove_field(&mut self, name: &str) -> Option...
+    |            ^^^^^^^^^^^^
+...
+256 |     pub fn is_public(&self) -> bool {
+    |            ^^^^^^^^^
+...
+261 |     pub fn can_modify(&self) -> bool {
+    |            ^^^^^^^^^^
+
+warning: methods `apply_limits`, `to_find_options`, and `build_filter` are never used
+   --> src/models/query.rs:53:12
+    |
+38  | impl QueryParams {
+    | ---------------- methods in this implementation
+...
+53  |     pub fn apply_limits(&mut self, max_limit: u64) -> Ap...
+    |            ^^^^^^^^^^^^
+...
+79  |     pub fn to_find_options(&self) -> mongodb::options::F...
+    |            ^^^^^^^^^^^^^^^
+...
+110 |     pub fn build_filter(&self) -> AppResult<BsonDocument> {
+    |            ^^^^^^^^^^^^
+
+warning: struct `QueryBuilder` is never constructed
+   --> src/models/query.rs:147:12
+    |
+147 | pub struct QueryBuilder {
+    |            ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/models/query.rs:156:12
+    |
+155 | impl QueryBuilder {
+    | ----------------- associated items in this implementation
+156 |     pub fn new() -> Self {
+    |            ^^^
+...
+166 |     pub fn filter(mut self, key: &str, value: mongodb::b...
+    |            ^^^^^^
+...
+171 |     pub fn filter_doc(mut self, doc: BsonDocument) -> Se...
+    |            ^^^^^^^^^^
+...
+178 |     pub fn sort(mut self, field: &str, direction: i32) -...
+    |            ^^^^
+...
+184 |     pub fn sort_doc(mut self, sort: BsonDocument) -> Self {
+    |            ^^^^^^^^
+...
+189 |     pub fn project(mut self, field: &str, include: bool)...
+    |            ^^^^^^^
+...
+195 |     pub fn projection_doc(mut self, projection: BsonDocu...
+    |            ^^^^^^^^^^^^^^
+...
+200 |     pub fn limit(mut self, limit: i64) -> Self {
+    |            ^^^^^
+...
+205 |     pub fn skip(mut self, skip: u64) -> Self {
+    |            ^^^^
+...
+210 |     pub fn exclude_deleted(mut self) -> Self {
+    |            ^^^^^^^^^^^^^^^
+...
+220 |     pub fn only_public(mut self) -> Self {
+    |            ^^^^^^^^^^^
+...
+225 |     pub fn state_in(mut self, states: Vec<&str>) -> Self {
+    |            ^^^^^^^^
+...
+235 |     pub fn build_find_options(self) -> mongodb::options:...
+    |            ^^^^^^^^^^^^^^^^^^
+...
+257 |     pub fn build_filter(self) -> BsonDocument {
+    |            ^^^^^^^^^^^^
+
+warning: method `to_text_query` is never used
+   --> src/models/query.rs:287:12
+    |
+286 | impl TextSearchParams {
+    | --------------------- method in this implementation
+287 |     pub fn to_text_query(&self) -> BsonDocument {
+    |            ^^^^^^^^^^^^^
+
+warning: struct `AggregationBuilder` is never constructed
+   --> src/models/query.rs:320:12
+    |
+320 | pub struct AggregationBuilder {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/models/query.rs:325:12
+    |
+324 | impl AggregationBuilder {
+    | ----------------------- associated items in this implementation
+325 |     pub fn new() -> Self {
+    |            ^^^
+...
+331 |     pub fn match_stage(mut self, filter: BsonDocument) -...
+    |            ^^^^^^^^^^^
+...
+336 |     pub fn sort_stage(mut self, sort: BsonDocument) -> S...
+    |            ^^^^^^^^^^
+...
+341 |     pub fn project_stage(mut self, projection: BsonDocum...
+    |            ^^^^^^^^^^^^^
+...
+346 |     pub fn limit_stage(mut self, limit: i64) -> Self {
+    |            ^^^^^^^^^^^
+...
+351 |     pub fn skip_stage(mut self, skip: u64) -> Self {
+    |            ^^^^^^^^^^
+...
+356 |     pub fn group_stage(mut self, group: BsonDocument) ->...
+    |            ^^^^^^^^^^^
+...
+361 |     pub fn lookup_stage(
+    |            ^^^^^^^^^^^^
+...
+379 |     pub fn unwind_stage(mut self, field: &str, preserve_...
+    |            ^^^^^^^^^^^^
+...
+389 |     pub fn add_stage(mut self, stage: BsonDocument) -> S...
+    |            ^^^^^^^^^
+...
+394 |     pub fn build(self) -> Vec<BsonDocument> {
+    |            ^^^^^
+
+warning: methods `endpoint_path`, `get_bson_pipeline`, `has_lookup_enabled`, and `get_lookup_stages` are never used
+   --> src/models/view.rs:37:12
+    |
+35  | impl ViewDefinition {
+    | ------------------- methods in this implementation
+36  |     /// Get the endpoint path for this view
+37  |     pub fn endpoint_path(&self) -> String {
+    |            ^^^^^^^^^^^^^
+...
+44  |     pub fn get_bson_pipeline(&self) -> Result<Vec<BsonDo...
+    |            ^^^^^^^^^^^^^^^^^
+...
+95  |     pub fn has_lookup_enabled(&self) -> bool {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+100 |     pub fn get_lookup_stages(&self) -> Vec<LookupStage> {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: field `config` is never read
+  --> src/services/mod.rs:15:9
+   |
+11 | pub struct AppState {
+   |            -------- field in this struct
+...
+15 |     pub config: AppConfig,
+   |         ^^^^^^
+   |
+   = note: `AppState` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `find_collection_by_endpoint`, `find_view`, `find_view_by_endpoint`, `collection_names`, and `view_names` are never used
+  --> src/services/mod.rs:39:12
+   |
+18 | impl AppState {
+   | ------------- methods in this implementation
+...
+39 |     pub fn find_collection_by_endpoint(&self, endpoint: &...
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+46 |     pub fn find_view(&self, name: &str) -> Option<&ViewDe...
+   |            ^^^^^^^^^
+...
+51 |     pub fn find_view_by_endpoint(&self, endpoint: &str) -...
+   |            ^^^^^^^^^^^^^^^^^^^^^
+...
+58 |     pub fn collection_names(&self) -> Vec<String> {
+   |            ^^^^^^^^^^^^^^^^
+...
+63 |     pub fn view_names(&self) -> Vec<String> {
+   |            ^^^^^^^^^^
+
+warning: `crud-service-rust` (bin "crud-service-rust") generated 91 warnings (run `cargo fix --bin "crud-service-rust"` to apply 12 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.76s
+     Running `target/debug/crud-service-rust`
+{"timestamp":"2025-10-07T06:57:41.654711Z","level":"INFO","fields":{"message":"Starting CRUD Service Rust"},"target":"crud_service_rust"}
+{"timestamp":"2025-10-07T06:57:41.658101Z","level":"INFO","fields":{"message":"Configuration loaded successfully"},"target":"crud_service_rust"}
+{"timestamp":"2025-10-07T06:57:41.676762Z","level":"INFO","fields":{"message":"Connected to MongoDB database: crud_service_rust"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.676824Z","level":"INFO","fields":{"message":"Database connection established"},"target":"crud_service_rust"}
+{"timestamp":"2025-10-07T06:57:41.677827Z","level":"INFO","fields":{"message":"Loaded collection 'orders' from \"./examples/collections/orders.json\""},"target":"crud_service_rust::schema::loader"}
+{"timestamp":"2025-10-07T06:57:41.678283Z","level":"INFO","fields":{"message":"Loaded collection 'users' from \"./examples/collections/users.json\""},"target":"crud_service_rust::schema::loader"}
+{"timestamp":"2025-10-07T06:57:41.678368Z","level":"INFO","fields":{"message":"Loaded 2 collection definitions from \"./examples/collections\""},"target":"crud_service_rust::schema::loader"}
+{"timestamp":"2025-10-07T06:57:41.678788Z","level":"INFO","fields":{"message":"Loaded view 'user_orders' from \"./examples/views/user_orders.json\""},"target":"crud_service_rust::schema::loader"}
+{"timestamp":"2025-10-07T06:57:41.678826Z","level":"INFO","fields":{"message":"Loaded 1 view definitions from \"./examples/views\""},"target":"crud_service_rust::schema::loader"}
+{"timestamp":"2025-10-07T06:57:41.678841Z","level":"INFO","fields":{"message":"Loaded 2 collections and 1 views"},"target":"crud_service_rust"}
+{"timestamp":"2025-10-07T06:57:41.683561Z","level":"INFO","fields":{"message":"Dropped index: order_number_unique"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.685049Z","level":"INFO","fields":{"message":"Dropped index: customer_orders"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.686866Z","level":"INFO","fields":{"message":"Dropped index: status_index"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.700022Z","level":"INFO","fields":{"message":"Created 3 indexes for collection orders"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.701478Z","level":"INFO","fields":{"message":"Dropped index: email_unique"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.702056Z","level":"INFO","fields":{"message":"Dropped index: status_index"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.702547Z","level":"INFO","fields":{"message":"Dropped index: created_at_index"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.703137Z","level":"INFO","fields":{"message":"Dropped index: name_text_index"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.715824Z","level":"INFO","fields":{"message":"Created 4 indexes for collection users"},"target":"crud_service_rust::db"}
+{"timestamp":"2025-10-07T06:57:41.715880Z","level":"INFO","fields":{"message":"Indexes created for all collections"},"target":"crud_service_rust"}
+{"timestamp":"2025-10-07T06:57:41.718740Z","level":"INFO","fields":{"message":"Server starting on 0.0.0.0:3000"},"target":"crud_service_rust"}
+Error: Io(Os { code: 48, kind: AddrInUse, message: "Address already in use" })

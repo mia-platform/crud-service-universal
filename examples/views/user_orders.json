@@ -1,0 +1,48 @@
+{
+  "name": "user_orders",
+  "endpointBasePath": "/user-orders",
+  "type": "view",
+  "pipeline": [
+    {
+      "$match": {
+        "__STATE__": { "$ne": "DELETED" }
+      }
+    },
+    {
+      "$lookup": {
+        "from": "users",
+        "localField": "customerId",
+        "foreignField": "_id",
+        "as": "customer"
+      }
+    },
+    {
+      "$unwind": "$customer"
+    },
+    {
+      "$project": {
+        "_id": 1,
+        "orderNumber": 1,
+        "customerEmail": "$customer.email",
+        "customerName": {
+          "$concat": ["$customer.firstName", " ", "$customer.lastName"]
+        },
+        "totalAmount": 1,
+        "status": 1,
+        "itemCount": { "$size": "$items" },
+        "orderDate": 1,
+        "shippingAddress": 1,
+        "createdAt": 1,
+        "updatedAt": 1,
+        "__STATE__": 1
+      }
+    },
+    {
+      "$sort": {
+        "orderDate": -1
+      }
+    }
+  ],
+  "enableLookup": true,
+  "source": "orders"
+}

@@ -1,4 +1,5 @@
 use std::net::SocketAddr;
+use std::collections::HashMap;
 
 use axum::{
     extract::Extension,
@@ -17,6 +18,7 @@ use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
 
 mod config;
+mod database;
 mod db;
 mod errors;
 mod handlers;
@@ -87,8 +89,17 @@ async fn main() -> Result<(), AppError> {
     info!("Configuration loaded successfully");
 
     // Initialize database connection
-    let database = Database::new(&config.mongodb_url).await?;
+    let database = database::create_database_adapter(
+        &config.database.database_type,
+        &config.database.url,
+        config.database.database_name.as_deref(),
+        &config.database.options,
+    ).await?;
     info!("Database connection established");
+    
+    // Perform health check
+    database.health_check().await?;
+    info!("Database health check passed");
 
     // Load collection and view definitions
     let collections = schema::loader::load_collections(&config.collection_definition_folder)?;
@@ -103,9 +114,34 @@ async fn main() -> Result<(), AppError> {
     // Create indexes for collections
     if !config.disable_index_management {
         for collection_def in &collections {
-            database.create_indexes(collection_def).await?;
+            // Convert collection definition to the format expected by database adapter
+            let schema = serde_json::to_value(&collection_def.schema)?;
+            
+            // Convert indexes to the expected format
+            let indexes: Vec<HashMap<String, serde_json::Value>> = collection_def.indexes
+                .iter()
+                .map(|index| {
+                    let mut index_map = HashMap::new();
+                    
+                    // Convert index fields to the expected format
+                    let mut keys = HashMap::new();
+                    for field in &index.fields {
+                        keys.insert(field.name.clone(), serde_json::Value::Number(field.order.into()));
+                    }
+                    index_map.insert("keys".to_string(), serde_json::to_value(keys).unwrap_or_default());
+                    
+                    // Add other index properties if needed
+                    if index.unique {
+                        index_map.insert("unique".to_string(), serde_json::Value::Bool(true));
+                    }
+                    
+                    index_map
+                })
+                .collect();
+                
+            database.create_collection(&collection_def.name, &schema, &indexes).await?;
         }
-        info!("Indexes created for all collections");
+        info!("Collections and indexes created for all collections");
     }
 
     // Build application state

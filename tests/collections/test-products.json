@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "type": "collection",
+  "name": "test-products",
+  "endpointBasePath": "/products",
+  "defaultState": "DRAFT",
+  "fields": {
+    "name": {
+      "type": "string",
+      "description": "Product name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Product description"
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Product price"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["electronics", "clothing", "books", "home", "sports"],
+      "description": "Product category"
+    },
+    "inStock": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the product is in stock"
+    },
+    "specifications": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Product specifications"
+    }
+  },
+  "required": ["name", "price", "category"],
+  "indexes": [
+    {
+      "name": "category_price_index",
+      "type": "normal",
+      "keys": {
+        "category": 1,
+        "price": -1
+      }
+    },
+    {
+      "name": "name_text_index",
+      "type": "text",
+      "keys": {
+        "name": "text",
+        "description": "text"
+      }
+    }
+  ]
+}

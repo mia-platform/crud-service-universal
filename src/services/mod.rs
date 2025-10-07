@@ -2,14 +2,14 @@ use std::sync::Arc;
 
 use crate::{
     config::AppConfig,
-    db::Database,
+    database::DatabaseAdapter,
     models::{collection::CollectionDefinition, view::ViewDefinition},
 };
 
 /// Application state that holds shared resources
 #[derive(Clone)]
 pub struct AppState {
-    pub database: Database,
+    pub database: Arc<dyn DatabaseAdapter>,
     pub collections: Arc<Vec<CollectionDefinition>>,
     pub views: Arc<Vec<ViewDefinition>>,
     pub config: AppConfig,
@@ -17,13 +17,13 @@ pub struct AppState {
 
 impl AppState {
     pub fn new(
-        database: Database,
+        database: Box<dyn DatabaseAdapter>,
         collections: Vec<CollectionDefinition>,
         views: Vec<ViewDefinition>,
         config: AppConfig,
     ) -> Self {
         Self {
-            database,
+            database: Arc::from(database),
             collections: Arc::new(collections),
             views: Arc::new(views),
             config,

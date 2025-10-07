@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  crud-service-rust:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - HTTP_PORT=3000
+      - DATABASE_TYPE=postgresql
+      - DATABASE_URL=postgresql://crud_user:crud_password@postgres:5432/crud_service_rust
+      - LOG_LEVEL=info
+      - TRUSTED_PROXIES=
+      - COLLECTION_DEFINITION_FOLDER=./examples/collections
+      - VIEWS_DEFINITION_FOLDER=./examples/views
+      - USER_ID_HEADER_KEY=userid
+      - CRUD_LIMIT_CONSTRAINT_ENABLED=true
+      - CRUD_MAX_LIMIT=200
+      - ENABLE_STRICT_OUTPUT_VALIDATION=false
+      - DISABLE_INDEX_MANAGEMENT=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./examples:/app/examples:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  postgres:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=crud_service_rust
+      - POSTGRES_USER=crud_user
+      - POSTGRES_PASSWORD=crud_password
+      - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --lc-collate=C --lc-ctype=C
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crud_user -d crud_service_rust"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  default:
+    name: crud-service-postgres-network

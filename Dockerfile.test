@@ -1,0 +1,40 @@
+FROM rustlang/rust:nightly
+
+# Install system dependencies for database drivers
+RUN apt-get update && apt-get install -y \
+    pkg-config \
+    libssl-dev \
+    libpq-dev \
+    default-libmysqlclient-dev \
+    sqlite3 \
+    libsqlite3-dev \
+    curl \
+    unixodbc-dev \
+    gnupg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install SQL Server ODBC drivers
+RUN curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-archive-keyring.gpg \
+    && echo "deb [arch=amd64,arm64,armhf signed-by=/usr/share/keyrings/microsoft-archive-keyring.gpg] https://packages.microsoft.com/ubuntu/20.04/prod focal main" > /etc/apt/sources.list.d/mssql-release.list \
+    && apt-get update \
+    && ACCEPT_EULA=Y apt-get install -y msodbcsql18 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy cargo files
+COPY Cargo.toml Cargo.lock ./
+
+# Copy source code
+COPY src ./src
+COPY tests ./tests
+COPY examples ./examples
+
+# Create cache directory
+RUN mkdir -p /app/target
+
+# Build dependencies (this will be cached unless Cargo.toml changes)
+RUN cargo fetch
+
+# Default command
+CMD ["cargo", "test", "--features", "all-databases"]

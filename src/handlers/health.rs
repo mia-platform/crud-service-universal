@@ -22,12 +22,9 @@ use crate::{
     )
 )]
 pub async fn health_check(State(state): State<AppState>) -> AppResult<Json<HealthResponse>> {
-    let db_healthy = state.database.health_check().await?;
-    
-    if db_healthy {
-        Ok(Json(HealthResponse::healthy()))
-    } else {
-        Err(AppError::Internal("Database health check failed".to_string()))
+    match state.database.health_check().await {
+        Ok(_) => Ok(Json(HealthResponse::healthy())),
+        Err(_) => Err(AppError::Internal("Database health check failed".to_string())),
     }
 }
 
@@ -50,14 +47,11 @@ pub async fn readiness_check(State(state): State<AppState>) -> AppResult<Json<He
     }
     
     // Check database connectivity
-    let db_healthy = state.database.health_check().await?;
-    
-    if db_healthy {
-        Ok(Json(HealthResponse::healthy()))
-    } else {
-        Ok(Json(HealthResponse::unhealthy(
+    match state.database.health_check().await {
+        Ok(_) => Ok(Json(HealthResponse::healthy())),
+        Err(_) => Ok(Json(HealthResponse::unhealthy(
             "Database connection failed".to_string(),
-        )))
+        ))),
     }
 }
 
@@ -78,10 +72,41 @@ mod tests {
         std::fs::create_dir(&collections_dir).unwrap();
 
         let config = AppConfig {
-            mongodb_url: "mongodb://localhost:27017/test".to_string(),
+            database: crate::config::DatabaseConfig {
+                database_type: crate::config::DatabaseType::MongoDB,
+                url: "mongodb://localhost:27017/test".to_string(),
+                database_name: Some("test".to_string()),
+                max_idle_time_ms: 60000,
+                pool_size: Some(10),
+                connection_timeout_secs: 30,
+                options: std::collections::HashMap::new(),
+            },
             collection_definition_folder: collections_dir,
+            views_definition_folder: Some(temp_dir.path().join("views")),
             user_id_header_key: "userid".to_string(),
-            ..Default::default()
+            crud_limit_constraint_enabled: true,
+            crud_max_limit: 200,
+            enable_strict_output_validation: false,
+            max_multipart_file_bytes: 10485760,
+            trusted_proxies: "127.0.0.1".to_string(),
+            open_api_specification: crate::config::OpenApiSpec::OpenApi,
+            allow_disk_use_in_queries: false,
+            helpers_prefix: "/-/".to_string(),
+            disable_index_management: false,
+            port: 3000,
+            log_level: "info".to_string(),
+            kms_provider: crate::config::KmsProvider::Local,
+            key_vault_namespace: None,
+            local_master_key_path: None,
+            crypt_shared_lib_path: None,
+            kms_gcp_email: None,
+            kms_gcp_project_id: None,
+            kms_gcp_location: None,
+            kms_gcp_key_ring: None,
+            kms_gcp_key_name: None,
+            kms_gcp_private_key_path: None,
+            jwt_secret: None,
+            jwt_expiration: 3600,
         };
 
         // Note: In real tests, you would use a test database
@@ -89,10 +114,12 @@ mod tests {
         let collections = vec![];
         let views = vec![];
 
-        // This would fail in real tests without a MongoDB instance
-        // You would typically use a test container or mock database
+        // Create database adapter using the factory
+        let database: std::sync::Arc<dyn crate::database::DatabaseAdapter> = 
+            std::sync::Arc::new(crate::database::MockDatabaseAdapter::new());
+
         AppState {
-            database: Database::new(&config.mongodb_url).await.unwrap(),
+            database,
             collections: std::sync::Arc::new(collections),
             views: std::sync::Arc::new(views),
             config,

@@ -50,6 +50,14 @@ impl Database {
         self.db.collection(name)
     }
 
+    pub fn database(&self) -> &MongoDatabase {
+        &self.db
+    }
+
+    pub fn client(&self) -> &Client {
+        &self.client
+    }
+
     pub async fn create_indexes(&self, collection_def: &CollectionDefinition) -> AppResult<()> {
         let collection = self.collection(&collection_def.name);
         
@@ -125,14 +133,6 @@ impl Database {
                 Ok(false)
             }
         }
-    }
-
-    pub fn client(&self) -> &Client {
-        &self.client
-    }
-
-    pub fn database(&self) -> &MongoDatabase {
-        &self.db
     }
 }
 

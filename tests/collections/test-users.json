@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "type": "collection",
+  "name": "test-users",
+  "endpointBasePath": "/users",
+  "defaultState": "DRAFT",
+  "fields": {
+    "name": {
+      "type": "string",
+      "description": "User's full name"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "User's email address"
+    },
+    "age": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 150,
+      "description": "User's age"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the user is active"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "User tags"
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "bio": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  },
+  "required": ["name", "email"],
+  "indexes": [
+    {
+      "name": "email_index",
+      "type": "normal",
+      "unique": true,
+      "keys": {
+        "email": 1
+      }
+    },
+    {
+      "name": "name_age_index",
+      "type": "normal",
+      "keys": {
+        "name": 1,
+        "age": -1
+      }
+    },
+    {
+      "name": "text_search_index",
+      "type": "text",
+      "keys": {
+        "name": "text",
+        "email": "text"
+      }
+    }
+  ]
+}

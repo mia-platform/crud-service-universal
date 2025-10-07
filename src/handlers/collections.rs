@@ -30,7 +30,8 @@ use crate::{
 pub async fn get_collections(
     State(state): State<AppState>,
 ) -> AppResult<Json<Vec<CollectionDefinition>>> {
-    Ok(Json(state.collections.as_ref().clone()))
+    let collections = state.collections.iter().cloned().collect();
+    Ok(Json(collections))
 }
 
 /// Create a new document in a collection
@@ -52,32 +53,26 @@ pub async fn create_document(
     Path(collection_name): Path<String>,
     Json(payload): Json<HashMap<String, serde_json::Value>>,
 ) -> AppResult<(StatusCode, Json<ApiResponse<Document>>)> {
-    use mongodb::bson::oid::ObjectId;
-    
     // Find collection definition
-    let collection_def = state
-        .find_collection(&collection_name)
+    let _collection_def = state
+        .collections
+        .iter()
+        .find(|c| c.name == collection_name)
         .ok_or_else(|| AppError::not_found(format!("Collection '{}' not found", collection_name)))?;
 
     // Create document with system user ID (in real implementation, extract from auth middleware)
-    let mut document = Document::new("system".to_string(), payload);
+    let document = Document::new("system".to_string(), payload);
     
-    // Convert to BSON and insert into MongoDB
-    let bson_doc = document.to_bson()
-        .map_err(|e| AppError::bad_request(format!("Failed to convert document to BSON: {}", e)))?;
+    // Insert using database adapter
+    let document_id = state.database.insert_one(&collection_name, document).await?;
     
-    let collection = state.database.collection(&collection_name);
-    let result = collection.insert_one(bson_doc, None).await
-        .map_err(|e| AppError::internal(format!("Failed to insert document: {}", e)))?;
-    
-    // Set the generated ID on the document
-    if let Some(inserted_id) = result.inserted_id.as_object_id() {
-        document.id = Some(inserted_id);
-    }
+    // Get the inserted document to return
+    let inserted_document = state.database.get_by_id(&collection_name, &document_id).await?
+        .ok_or_else(|| AppError::internal("Failed to retrieve inserted document".to_string()))?;
     
     Ok((
         StatusCode::CREATED,
-        Json(ApiResponse::new(document)),
+        Json(ApiResponse::new(inserted_document)),
     ))
 }
 
@@ -180,62 +175,14 @@ pub async fn list_documents(
         .find_collection(&collection_name)
         .ok_or_else(|| AppError::not_found(format!("Collection '{}' not found", collection_name)))?;
 
-    let collection = state.database.collection(&collection_name);
-    
-    // Build query filter
-    let mut filter = BsonDocument::new();
-    
-    // Add state filter if specified, otherwise use default visible states
-    if let Some(ref state_param) = query.state {
-        if let Ok(doc_state) = state_param.parse::<DocumentState>() {
-            filter.insert("__STATE__", doc_state.to_string());
-        }
-    } else {
-        // Default: show PUBLIC and DRAFT documents
-        filter.insert("__STATE__", doc! {
-            "$in": ["PUBLIC", "DRAFT"]
-        });
-    }
-    
-    // Add custom filters from query parameters
-    if let Some(ref search_text) = query.additional.get("q") {
-        if let Some(q) = search_text.as_str() {
-            // Simple text search across all fields (basic implementation)
-            filter.insert("$or", mongodb::bson::bson!([
-                {"name": {"$regex": q, "$options": "i"}},
-                {"email": {"$regex": q, "$options": "i"}},
-                {"orderNumber": {"$regex": q, "$options": "i"}}
-            ]));
-        }
-    }
-    
-    // Build find options
-    let limit = query.limit.unwrap_or(25).min(200) as i64; // Cap at 200
-    let skip = query.skip.unwrap_or(0); // u64 as expected by MongoDB
-    
-    let find_options = mongodb::options::FindOptions::builder()
-        .limit(limit)
-        .skip(skip)
-        .build();
-    
-    // Execute query
-    let mut cursor = collection.find(filter, find_options).await
-        .map_err(|e| AppError::internal(format!("Failed to query documents: {}", e)))?;
-    
-    // Collect results
-    let mut documents = Vec::new();
-    while let Some(bson_doc) = cursor.try_next().await
-        .map_err(|e| AppError::internal(format!("Failed to read document: {}", e)))? {
-        
-        match Document::from_bson(bson_doc) {
-            Ok(document) => documents.push(document),
-            Err(e) => {
-                tracing::warn!("Failed to parse document from BSON: {}", e);
-                // Continue with other documents instead of failing the entire request
-            }
-        }
-    }
-    
+    // Use database adapter to find documents
+    let documents = state.database.find(
+        &collection_name,
+        &query,
+        query.skip.unwrap_or(0),
+        query.limit.unwrap_or(200).min(200), // Cap at 200
+    ).await?;
+
     Ok(Json(ListResponse::new(documents)))
 }
 
@@ -442,10 +389,41 @@ mod tests {
         std::fs::create_dir(&collections_dir).unwrap();
 
         let config = AppConfig {
-            mongodb_url: "mongodb://localhost:27017/test".to_string(),
+            database: crate::config::DatabaseConfig {
+                database_type: crate::config::DatabaseType::MongoDB,
+                url: "mongodb://localhost:27017/test".to_string(),
+                database_name: Some("test".to_string()),
+                max_idle_time_ms: 60000,
+                pool_size: Some(10),
+                connection_timeout_secs: 30,
+                options: std::collections::HashMap::new(),
+            },
             collection_definition_folder: collections_dir,
+            views_definition_folder: Some(temp_dir.path().join("views")),
             user_id_header_key: "userid".to_string(),
-            ..Default::default()
+            crud_limit_constraint_enabled: true,
+            crud_max_limit: 200,
+            enable_strict_output_validation: false,
+            max_multipart_file_bytes: 10485760,
+            trusted_proxies: "127.0.0.1".to_string(),
+            open_api_specification: crate::config::OpenApiSpec::OpenApi,
+            allow_disk_use_in_queries: false,
+            helpers_prefix: "/-/".to_string(),
+            disable_index_management: false,
+            port: 3000,
+            log_level: "info".to_string(),
+            kms_provider: crate::config::KmsProvider::Local,
+            key_vault_namespace: None,
+            local_master_key_path: None,
+            crypt_shared_lib_path: None,
+            kms_gcp_email: None,
+            kms_gcp_project_id: None,
+            kms_gcp_location: None,
+            kms_gcp_key_ring: None,
+            kms_gcp_key_name: None,
+            kms_gcp_private_key_path: None,
+            jwt_secret: None,
+            jwt_expiration: 3600,
         };
 
         let collections = vec![
@@ -464,7 +442,7 @@ mod tests {
         ];
 
         AppState {
-            database: todo!(), // Would need mock database for testing
+            database: std::sync::Arc::new(crate::database::MockDatabaseAdapter::new()),
             collections: Arc::new(collections),
             views: Arc::new(Vec::new()),
             config,

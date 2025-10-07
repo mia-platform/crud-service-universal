@@ -213,6 +213,13 @@ impl From<validator::ValidationErrors> for AppError {
     }
 }
 
+// Custom error for BSON raw document conversion errors
+impl From<bson::raw::Error> for AppError {
+    fn from(error: bson::raw::Error) -> Self {
+        AppError::BadRequest(format!("BSON conversion failed: {}", error))
+    }
+}
+
 // Helper functions for creating specific errors
 impl AppError {
     pub fn validation<T: Into<String>>(message: T) -> Self {

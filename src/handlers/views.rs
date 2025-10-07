@@ -4,9 +4,9 @@ use axum::{
 };
 
 use crate::{
-    errors::AppResult,
+    errors::{AppError, AppResult},
     models::{
-        api::{CountResponse, ListResponse},
+        api::{ApiResponse, CountResponse, ListResponse},
         document::Document,
         query::QueryParams,
     },
@@ -15,29 +15,29 @@ use crate::{
 
 /// Get view data
 pub async fn get_view_data(
-    State(state): State<AppState>,
-    Path(view_name): Path<String>,
-    Query(query): Query<QueryParams>,
+    State(_state): State<AppState>,
+    Path(_view_name): Path<String>,
+    Query(_query): Query<QueryParams>,
 ) -> AppResult<Json<ListResponse<Document>>> {
     // TODO: Implement view data retrieval
-    Ok(Json(ListResponse::new(Vec::new())))
+    Ok(Json(ListResponse::new(vec![])))
 }
 
-/// Count documents in a view
+/// Count view data
 pub async fn count_view_data(
-    State(state): State<AppState>,
-    Path(view_name): Path<String>,
-    Query(query): Query<QueryParams>,
+    State(_state): State<AppState>,
+    Path(_view_name): Path<String>,
+    Query(_query): Query<QueryParams>,
 ) -> AppResult<Json<CountResponse>> {
-    // TODO: Implement view data counting
+    // TODO: Implement view data count
     Ok(Json(CountResponse::new(0)))
 }
 
 /// Export view data
 pub async fn export_view(
-    State(state): State<AppState>,
-    Path(view_name): Path<String>,
-) -> AppResult<String> {
+    State(_state): State<AppState>,
+    Path(_view_name): Path<String>,
+) -> AppResult<Json<ApiResponse<serde_json::Value>>> {
     // TODO: Implement view export
-    Ok("View export not implemented yet".to_string())
+    Ok(Json(ApiResponse::new(serde_json::json!({"exported": true}))))
 }

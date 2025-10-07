@@ -1,0 +1,193 @@
+version: '3.8'
+
+services:
+  # MongoDB - Working implementation
+  mongodb:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=crud_test
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - mongodb_test_data:/data/db
+    restart: unless-stopped
+    command: mongod --replSet rs0 --bind_ip_all
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # MongoDB replica set initialization
+  mongo-setup:
+    image: mongo:6.0
+    depends_on:
+      - mongodb
+    command: >
+      mongosh --host mongodb:27017 --eval "
+      rs.initiate({
+        _id: 'rs0',
+        members: [{_id: 0, host: 'mongodb:27017'}]
+      })"
+    restart: "no"
+
+  # PostgreSQL - SQL implementation
+  postgresql:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=crud_test
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgresql_test_data:/var/lib/postgresql/data
+      - ./tests/sql/init-postgres.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MySQL - SQL implementation
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=crud_test
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_USER=testuser
+      - MYSQL_PASSWORD=password
+    volumes:
+      - mysql_test_data:/var/lib/mysql
+      - ./tests/sql/init-mysql.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-ppassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis - Key-Value store
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --requirepass password
+    volumes:
+      - redis_test_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "password", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Elasticsearch - Search engine
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      - xpack.security.enabled=false
+      - xpack.security.enrollment.enabled=false
+    volumes:
+      - elasticsearch_test_data:/usr/share/elasticsearch/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # SQL Server - ODBC implementation
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=StrongPassword123!
+      - MSSQL_PID=Developer
+    volumes:
+      - sqlserver_test_data:/var/opt/mssql
+      - ./tests/odbc/init-sqlserver.sql:/init-scripts/init.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 'StrongPassword123!' -Q 'SELECT 1'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # MariaDB - Alternative MySQL implementation
+  mariadb:
+    image: mariadb:10.9
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_DATABASE=crud_test
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_USER=testuser
+      - MYSQL_PASSWORD=password
+    volumes:
+      - mariadb_test_data:/var/lib/mysql
+      - ./tests/sql/init-mariadb.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-ppassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Test runner service
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    depends_on:
+      - mongodb
+      - postgresql
+      - mysql
+      - redis
+      - elasticsearch
+      - sqlserver
+      - mariadb
+    environment:
+      - RUST_LOG=debug
+      - MONGODB_URL=mongodb://root:password@mongodb:27017/crud_test?authSource=admin
+      - POSTGRESQL_URL=postgres://postgres:password@postgresql:5432/crud_test
+      - MYSQL_URL=mysql://testuser:password@mysql:3306/crud_test
+      - MARIADB_URL=mysql://testuser:password@mariadb:3306/crud_test
+      - REDIS_URL=redis://:password@redis:6379/0
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+      - SQLSERVER_URL=mssql://SA:StrongPassword123!@sqlserver:1433/master
+      - COLLECTION_DEFINITION_FOLDER=/app/tests/collections
+      - USER_ID_HEADER_KEY=x-user-id
+    volumes:
+      - ./tests:/app/tests:ro
+      - ./target:/app/target
+      - ./.cargo:/app/.cargo
+    working_dir: /app
+    command: cargo test --features "all-databases" -- --test-threads=1
+    restart: "no"
+
+volumes:
+  mongodb_test_data:
+  postgresql_test_data:
+  mysql_test_data:
+  redis_test_data:
+  elasticsearch_test_data:
+  sqlserver_test_data:
+  mariadb_test_data:
+
+networks:
+  default:
+    name: crud-test-network

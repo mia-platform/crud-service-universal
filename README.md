@@ -1,6 +1,56 @@
-# Rust CRUD Service
+# Mia-Platform CRUD Service Universal (experimental)
 
-A high-performance CRUD service written in Rust that replicates all capabilities of the Node.js version, providing HTTP interfaces for MongoDB collections defined via JSON Schema.
+> **⚠️ EXPERIMENTAL - NOT FOR PRODUCTION USE**
+>
+> This service is in experimental phase and is not ready for production environments.
+> For production deployments, please use the [CRUD Service](https://docs.mia-platform.eu/docs/runtime_suite/crud-service/overview_and_usage) instead.
+
+A high-performance CRUD service written in Rust for both SQL and NoSQL DBs
+
+## Supported Databases
+
+The CRUD Service Universal supports a wide range of database types through feature flags:
+
+### NoSQL Databases
+
+- **MongoDB** - Document database (default, always enabled)
+- **Amazon DocumentDB** - MongoDB-compatible document database  
+- **Redis** - Key-value store (feature: `redis`)
+- **Amazon DynamoDB** - Serverless NoSQL database (feature: `dynamodb`)
+- **Elasticsearch** - Search and analytics engine (feature: `elasticsearch`)
+- **Azure Cosmos DB** - Multi-model database service (feature: `cosmosdb`)
+
+### SQL Databases
+
+- **PostgreSQL** - Advanced open-source relational database (feature: `sql`)
+- **MySQL** - Popular open-source relational database (feature: `sql`)
+- **MariaDB** - MySQL-compatible database (feature: `sql`)
+- **SQLite** - Lightweight file-based database (feature: `sql`)
+- **Oracle Database** - Enterprise relational database (feature: `oracle`)
+
+### Enterprise Databases (via ODBC)
+
+- **Microsoft SQL Server** - Microsoft's relational database (feature: `odbc`)
+- **IBM DB2** - IBM's relational database (feature: `odbc`)
+- **SAP HANA** - In-memory database platform (feature: `odbc`)
+- **Teradata** - Analytics database platform (feature: `odbc`)
+- **Snowflake** - Cloud data warehouse (feature: `odbc`)
+- **Generic ODBC** - Any ODBC-compatible database (feature: `odbc`)
+
+### Cloud Services
+
+- **Google BigTable** - Wide-column NoSQL database (feature: `bigtable`)
+- **Amazon RDS** - Managed relational database service
+
+> **Note**: To enable specific database support, compile with the appropriate feature flags:
+>
+> ```bash
+> # Enable all databases
+> cargo build --features all-databases
+> 
+> # Enable specific databases
+> cargo build --features "sql,redis,dynamodb"
+> ```
 
 ## Features
 

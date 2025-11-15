@@ -30,7 +30,7 @@ use crate::{
 pub async fn get_collections(
     State(state): State<AppState>,
 ) -> AppResult<Json<Vec<CollectionDefinition>>> {
-    let collections = state.collections.iter().cloned().collect();
+    let collections = state.get_collections().await;
     Ok(Json(collections))
 }
 
@@ -55,9 +55,8 @@ pub async fn create_document(
 ) -> AppResult<(StatusCode, Json<ApiResponse<Document>>)> {
     // Find collection definition
     let _collection_def = state
-        .collections
-        .iter()
-        .find(|c| c.name == collection_name)
+        .find_collection(&collection_name)
+        .await
         .ok_or_else(|| AppError::not_found(format!("Collection '{}' not found", collection_name)))?;
 
     // Create document with system user ID (in real implementation, extract from auth middleware)
@@ -96,7 +95,7 @@ pub async fn get_document(
 ) -> AppResult<Json<ApiResponse<Document>>> {
     // Find collection definition
     let collection_def = state
-        .find_collection(&collection_name)
+        .find_collection(&collection_name).await
         .ok_or_else(|| AppError::not_found(format!("Collection '{}' not found", collection_name)))?;
 
     // TODO: Implement document retrieval logic
@@ -172,7 +171,7 @@ pub async fn list_documents(
     
     // Find collection definition
     let _collection_def = state
-        .find_collection(&collection_name)
+        .find_collection(&collection_name).await
         .ok_or_else(|| AppError::not_found(format!("Collection '{}' not found", collection_name)))?;
 
     // Use database adapter to find documents

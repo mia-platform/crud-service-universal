@@ -128,6 +128,9 @@ walkdir = "2.4"
 # Environment
 dotenv = "0.15"
 
+# Lazy static for global state
+lazy_static = "1.4"
+
 # OpenAPI documentation
 utoipa = { version = "4.2", features = ["axum_extras", "chrono", "uuid"] }
 utoipa-swagger-ui = { version = "6.0", features = ["axum"] }

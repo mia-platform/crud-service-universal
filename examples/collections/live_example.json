@@ -1,0 +1,73 @@
+{
+  "name": "live_example",
+  "endpointBasePath": "/live-example",
+  "defaultState": "PUBLIC",
+  "schema": {
+    "type": "object",
+    "required": ["name"],
+    "properties": {
+      "_id": {
+        "type": "string",
+        "description": "MongoDB document ID"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the item"
+      },
+      "description": {
+        "type": "string",
+        "description": "Description of the item"
+      },
+      "value": {
+        "type": "number",
+        "description": "Numeric value"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Tags for categorization"
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Creation timestamp"
+      },
+      "updatedAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Last update timestamp"
+      },
+      "__STATE__": {
+        "type": "string",
+        "enum": ["DRAFT", "PUBLIC", "TRASH", "DELETED"],
+        "description": "Document state"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "name_index",
+      "type": "normal",
+      "unique": false,
+      "fields": [
+        {
+          "name": "name",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "state_index",
+      "type": "normal",
+      "unique": false,
+      "fields": [
+        {
+          "name": "__STATE__",
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

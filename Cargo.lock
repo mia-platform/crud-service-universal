@@ -1428,6 +1428,7 @@ dependencies = [
  "hyper 1.7.0",
  "jsonschema",
  "jsonwebtoken",
+ "lazy_static",
  "metrics 0.21.1",
  "metrics-prometheus",
  "mockall",

@@ -50,6 +50,12 @@ use errors::AppError;
         handlers::collections::change_state,
         handlers::collections::export_collection,
         handlers::collections::import_collection,
+        handlers::live::render_config,
+        handlers::live::update_config,
+        handlers::live::get_status,
+        handlers::live::delete_session,
+        handlers::live::list_sessions,
+        handlers::live::check_logs,
     ),
     components(
         schemas(
@@ -67,6 +73,7 @@ use errors::AppError;
         (name = "collections", description = "Collection CRUD operations"),
         (name = "views", description = "View operations"),
         (name = "import-export", description = "Import and export operations"),
+        (name = "live-reload", description = "Live configuration reload endpoints"),
     )
 )]
 struct ApiDoc;
@@ -167,6 +174,14 @@ fn create_router(app_state: services::AppState) -> Router {
         // Health endpoints
         .route("/health", get(handlers::health::health_check))
         .route("/ready", get(handlers::health::readiness_check))
+        
+        // Live reload endpoints
+        .route("/api/live/render", post(handlers::live::render_config))
+        .route("/api/live/sessions", get(handlers::live::list_sessions))
+        .route("/api/live/preview/:session_id/update", post(handlers::live::update_config))
+        .route("/api/live/preview/:session_id/status", get(handlers::live::get_status))
+        .route("/api/live/preview/:session_id/check-logs", post(handlers::live::check_logs))
+        .route("/api/live/preview/:session_id", axum::routing::delete(handlers::live::delete_session))
         
         // Collection endpoints
         .route("/collections", get(handlers::collections::get_collections))

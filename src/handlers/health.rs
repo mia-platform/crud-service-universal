@@ -40,7 +40,7 @@ pub async fn health_check(State(state): State<AppState>) -> AppResult<Json<Healt
 )]
 pub async fn readiness_check(State(state): State<AppState>) -> AppResult<Json<HealthResponse>> {
     // Check if collections are loaded
-    if state.collections.is_empty() {
+    if state.collections.read().await.is_empty() {
         return Ok(Json(HealthResponse::unhealthy(
             "No collections loaded".to_string(),
         )));

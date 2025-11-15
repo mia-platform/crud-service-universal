@@ -13,7 +13,7 @@ use crate::{
 pub async fn get_schemas(
     State(state): State<AppState>,
 ) -> AppResult<Json<Vec<CollectionDefinition>>> {
-    Ok(Json(state.collections.as_ref().clone()))
+    Ok(Json(state.get_collections().await))
 }
 
 /// Get schema for a specific collection
@@ -23,9 +23,10 @@ pub async fn get_collection_schema(
 ) -> AppResult<Json<CollectionDefinition>> {
     let collection = state
         .find_collection(&collection_name)
+        .await
         .ok_or_else(|| crate::errors::AppError::not_found("Collection not found"))?;
     
-    Ok(Json(collection.clone()))
+    Ok(Json(collection))
 }
 
 /// Get metrics in Prometheus format
@@ -47,8 +48,8 @@ pub async fn get_metrics(
          # HELP crud_service_views_total Total number of views loaded\n\
          # TYPE crud_service_views_total gauge\n\
          crud_service_views_total {}\n",
-        state.collections.len(),
-        state.views.len()
+        state.collections.read().await.len(),
+        state.views.read().await.len()
     );
     
     Ok(Json(MetricsResponse::prometheus(metrics)))

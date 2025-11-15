@@ -378,14 +378,14 @@ mod tests {
     #[test]
     fn test_find_object_start() {
         assert_eq!(find_object_start("module.exports = { test: 1 }"), Some(17));
-        assert_eq!(find_object_start("module.exports={ test: 1 }"), Some(14));
+        assert_eq!(find_object_start("module.exports={ test: 1 }"), Some(15));
         assert_eq!(find_object_start("{ test: 1 }"), Some(0));
         assert_eq!(find_object_start("no object here"), None);
     }
 
     #[test]
     fn test_find_matching_brace() {
-        assert_eq!(find_matching_brace("{ test: 1 }"), Some(9));
+        assert_eq!(find_matching_brace("{ test: 1 }"), Some(10));
         assert_eq!(find_matching_brace("{ nested: { inner: 1 } }"), Some(23));
         assert_eq!(find_matching_brace("{ \"string with } brace\": 1 }"), Some(27));
         assert_eq!(find_matching_brace("{ unmatched"), None);
